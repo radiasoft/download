@@ -77,6 +77,9 @@ openmc_python_install() {
         # package names differ so both can be installed simultaneously.
         'git+https://github.com/aprilnovak/cortex.git@TEA#subdirectory=tea'
         'git+https://github.com/aprilnovak/cortex.git@tea-packaging#subdirectory=tea'
+        # sirepo cortex isotopic pathway analysis; the metrics branch
+        # isn't merged into main
+        'git+https://github.com/pshriwise/openmc-pathway-analysis.git@metrics'
     )
     install_pip_install "${x[@]}"
 }
