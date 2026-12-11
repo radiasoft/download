@@ -23,7 +23,7 @@ tmap8_main() {
     hit_so=$d/framework/contrib/hit/hit.so \
         LIBMESH_DIR=$tmp_d/tmap8/libmesh \
         MOOSE_DIR=$d \
-        MOOOSE_JOBS=$(codes_num_cores) \
+        MOOSE_JOBS=$(codes_num_cores) \
         PETSC_DIR=$tmp_d/petsc \
         PETSC_PREFIX=$tmp_d/petsc \
         WASP_DIR=$tmp_d/wasp \
