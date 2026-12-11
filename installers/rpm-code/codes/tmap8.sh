@@ -6,6 +6,10 @@ tmap8_build() {
     tmap8_moose_python
     METHODS=opt tmap8_update_and_rebuild libmesh --disable-shared --enable-static --disable-netgen
     CPATH=$(codes_python_include_dir) METHOD=opt codes_make
+    # header for JIT compiling parsed expressions (only built by make install)
+    CPATH=$(codes_python_include_dir) METHOD=opt codes_make ADRealMonolithic.h
+    # gcc rejects these loop pragmas at file scope in the JIT source; newer MOOSE strips them too
+    sed -i -E '/^[[:space:]]*#[[:space:]]*pragma GCC (unroll|ivdep|novector)/d' ADRealMonolithic.h
     tmap8_install
 }
 
@@ -34,6 +38,9 @@ tmap8_install() {
         "$hit_so" \
         "${codes_dir[lib]}"
     install -m 555 tmap8-opt "${codes_dir[bin]}"/tmap8
+    # ADFParser JIT looks for <exe dir>/../include/moose/ADRealMonolithic.h
+    install -d -m 755 "${codes_dir[include]}"/moose
+    install -m 444 ADRealMonolithic.h "${codes_dir[include]}"/moose
 }
 
 tmap8_moose_python() {
