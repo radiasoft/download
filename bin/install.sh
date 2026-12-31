@@ -426,14 +426,17 @@ install_os_is_redhat() {
 
 install_patch_centos7_mirror() {
     declare f=/etc/yum.repos.d/CentOS-Base.repo
-    if ! install_os_is_centos_7 || grep -s '^baseurl=https://depot.radiasoft.org/yum' "$f" &>/dev/null; then
+    if ! install_os_is_centos_7 || grep -s '^baseurl=https://depot-c7.radiasoft.org/yum' "$f" &>/dev/null; then
         return
     fi
     # May not have perl yet
     sed -i.bak \
         -e 's,^mirrorlist=http://mirrorlist,#mirrorlist=http://vault,' \
-        -e 's,^#baseurl=http://mirror.centos.org,baseurl=https://depot.radiasoft.org/yum,' \
+        -e 's,^#baseurl=http://mirror.centos.org,baseurl=https://depot-c7.radiasoft.org/yum,' \
         "$f"
+    if cmp --silent "$f.bak" "$f"; then
+        return
+    fi
     install_yum clean all
     install_yum makecache
 }
