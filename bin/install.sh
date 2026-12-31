@@ -434,6 +434,9 @@ install_patch_centos7_mirror() {
         -e 's,^mirrorlist=http://mirrorlist,#mirrorlist=http://vault,' \
         -e 's,^#baseurl=http://mirror.centos.org,baseurl=https://depot-c7.radiasoft.org/yum,' \
         "$f"
+    if cmp --silent "$f.bak" "$f"; then
+        return
+    fi
     install_yum clean all
     install_yum makecache
 }
